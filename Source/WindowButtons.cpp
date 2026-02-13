@@ -27,7 +27,12 @@ void WindowButtons::setMainWindow (QMainWindow *mainWindow) {
 
 void WindowButtons::restoreWindow () {
     if (isMaximized) {
-        restoreFromMaximize ();
+        restore ();
+    }
+}
+void WindowButtons::maximizeWindow () {
+    if (!isMaximized) {
+        maximize ();
     }
 }
 
@@ -50,7 +55,7 @@ void WindowButtons::setupUI () {
 
     minPixmap = QPixmap (":/Assets/WindowMin.png");
     maxPixmap = QPixmap (":/Assets/WindowMax.png");
-    recoverPixmap = QPixmap (":/Assets/WindowRecover.png");
+    restorePixmap = QPixmap (":/Assets/WindowRecover.png");
     closePixmap = QPixmap (":/Assets/WindowClose.png");
 
     if (!minPixmap.isNull ()) {
@@ -61,9 +66,9 @@ void WindowButtons::setupUI () {
         btnMaximize->setIcon (maxPixmap);
         btnMaximize->setIconSize (QSize (16, 16));
     }
-    if (!recoverPixmap.isNull ()) {
+    if (!restorePixmap.isNull ()) {
         btnMaximize->setProperty ("recoverIcon",
-                                  QVariant::fromValue (recoverPixmap));
+                                  QVariant::fromValue (restorePixmap));
     }
     if (!closePixmap.isNull ()) {
         btnClose->setIcon (closePixmap);
@@ -78,27 +83,27 @@ void WindowButtons::setupUI () {
 
 void WindowButtons::onMaximizeClicked () {
     if (isMaximized) {
-        restoreFromMaximize ();
+        restore ();
     } else {
-        maximizeWindow ();
+        maximize ();
     }
 }
 
 void WindowButtons::onCloseClicked () { mainWindow->close (); }
 
-void WindowButtons::maximizeWindow () {
+void WindowButtons::maximize () {
     mainWindow->showMaximized ();
     isMaximized = true;
 
-    if (recoverPixmap.isNull ()) {
-        recoverPixmap = QPixmap (":/Assets/WindowRecover.png");
+    if (restorePixmap.isNull ()) {
+        restorePixmap = QPixmap (":/Assets/WindowRestore.png");
     }
-    btnMaximize->setIcon (recoverPixmap);
+    btnMaximize->setIcon (restorePixmap);
 }
 
 void WindowButtons::onMinimizeClicked () { mainWindow->showMinimized (); }
 
-void WindowButtons::restoreFromMaximize () {
+void WindowButtons::restore () {
     mainWindow->showNormal ();
     isMaximized = false;
 

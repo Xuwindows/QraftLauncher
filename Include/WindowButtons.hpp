@@ -19,11 +19,12 @@ class WindowButtons : public QWidget {
     void setWindowMaximized (bool isMaximized);
     void setMainWindow (QMainWindow *mainWindow);
     void restoreWindow ();
+    void maximizeWindow ();
 
   protected:
     QPixmap minPixmap;
     QPixmap maxPixmap;
-    QPixmap recoverPixmap;
+    QPixmap restorePixmap;
     QPixmap closePixmap;
 
   private slots:
@@ -34,8 +35,8 @@ class WindowButtons : public QWidget {
   private:
     void setupUI ();
     void setupConnections ();
-    void maximizeWindow ();
-    void restoreFromMaximize ();
+    void maximize ();
+    void restore ();
 
     QPushButton *btnMinimize;
     QPushButton *btnMaximize;

@@ -125,6 +125,19 @@ void Launcher::mouseReleaseEvent (QMouseEvent *event) {
     isDragging = false;
 }
 
+void Launcher::mouseDoubleClickEvent (QMouseEvent *event) {
+    if (event->button () == Qt::LeftButton) {
+        if (event->y () < 50) {
+            if (!windowButtons->isWindowMaximized ()) {
+                windowButtons->maximizeWindow ();
+            } else {
+                windowButtons->restoreWindow ();
+            }
+            event->accept ();
+        }
+    }
+}
+
 void Launcher::resizeEvent (QResizeEvent *event) {
     QMainWindow::resizeEvent (event);
     updateBackground ();

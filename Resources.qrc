@@ -5,6 +5,6 @@
     <file>Assets/WindowClose.png</file>
     <file>Assets/Background.png</file>
     <file>Assets/WindowMax.png</file>
-    <file>Assets/WindowRecover.png</file>
+    <file>Assets/WindowRestore.png</file>
   </qresource>
 </RCC>
