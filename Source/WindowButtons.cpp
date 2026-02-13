@@ -17,9 +17,18 @@ void WindowButtons::setupConnections () {
 }
 
 bool WindowButtons::isWindowMaximized () { return isMaximized; }
+void WindowButtons::setWindowMaximized (bool isMaximized) {
+    this->isMaximized = isMaximized;
+}
 
 void WindowButtons::setMainWindow (QMainWindow *mainWindow) {
     this->mainWindow = mainWindow;
+}
+
+void WindowButtons::restoreWindow () {
+    if (isMaximized) {
+        restoreFromMaximize ();
+    }
 }
 
 void WindowButtons::setupUI () {

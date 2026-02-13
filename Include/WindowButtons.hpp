@@ -16,7 +16,9 @@ class WindowButtons : public QWidget {
     ~WindowButtons ();
 
     bool isWindowMaximized ();
+    void setWindowMaximized (bool isMaximized);
     void setMainWindow (QMainWindow *mainWindow);
+    void restoreWindow ();
 
   protected:
     QPixmap minPixmap;

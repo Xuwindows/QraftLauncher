@@ -98,10 +98,25 @@ void Launcher::mousePressEvent (QMouseEvent *event) {
 
 void Launcher::mouseMoveEvent (QMouseEvent *event) {
     if (isDragging && event->buttons () & Qt::LeftButton) {
-        if (!windowButtons->isWindowMaximized ()) {
-            move (event->globalPos () - dragPosition);
-            event->accept ();
+        if (windowButtons->isWindowMaximized ()) {
+            QSize windowSize = size ();
+
+            // 计算鼠标在窗口中的相对位置比例
+            double ratioX =
+                static_cast<double> (dragPosition.x ()) / windowSize.width ();
+            double ratioY =
+                static_cast<double> (dragPosition.y ()) / windowSize.height ();
+
+            windowButtons->restoreWindow ();
+            QSize newSize = size ();
+
+            // 根据新窗口大小重新计算 dragPosition
+            dragPosition =
+                QPoint (static_cast<int> (ratioX * newSize.width ()),
+                        static_cast<int> (ratioY * newSize.height ()));
         }
+        move (event->globalPos () - dragPosition);
+        event->accept ();
     }
 }
 
