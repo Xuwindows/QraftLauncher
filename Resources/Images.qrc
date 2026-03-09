@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>Images/WindowMin.png</file>
+        <file>Images/WindowClose.png</file>
+        <file>Images/Background.png</file>
+        <file>Images/WindowMax.png</file>
+        <file>Images/WindowRestore.png</file>
+    </qresource>
+</RCC>

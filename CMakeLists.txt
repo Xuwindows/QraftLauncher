@@ -16,18 +16,28 @@ find_package(Qt5 REQUIRED COMPONENTS Core Gui Widgets)
 
 qt5_add_resources(QraftLauncher_Resources Resources.qrc)
 
-file(GLOB SOURCES "Source/*.cpp")
-file(GLOB HEADERS "Include/*.hpp")
-file(GLOB RESOURCES "resources/*.qrc")
-
-include_directories(Include ${Qt5_DIR_ROOT}/include)
 add_executable(${PROJECT_NAME}
     Main.cpp
-    ${SOURCES}
-    ${HEADERS}
-    ${RESOURCES}
+    Source/Launcher.cpp
+    Source/Launcher.hpp
+    Source/ScaleImage.hpp
+    Source/Launch.hpp
+    Source/GetAvatarFromSkin.hpp
+    Source/UI/WindowButtons.cpp
+    Source/UI/WindowButtons.hpp
+    Source/UI/UserInfoWidget.cpp
+    Source/UI/UserInfoWidget.hpp
+
+    Resources/Images.qrc
+    Resources/Fonts.qrc
 )
 
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${Qt5_DIR_ROOT}/include
+    Include
+    Source
+    Source/UI
+)
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt5::Core Qt5::Gui Qt5::Widgets)
 
 target_sources(${PROJECT_NAME} PRIVATE ${QraftLauncher_Resources})

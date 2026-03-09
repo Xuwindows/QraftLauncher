@@ -1,3 +1,5 @@
+#pragma once
+
 #ifndef WINDOW_BUTTONS_HPP
 #define WINDOW_BUTTONS_HPP
 

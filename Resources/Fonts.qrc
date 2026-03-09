@@ -1,0 +1,13 @@
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>Fonts/FusionPixel-12px-zh_hans.otf</file>
+        <file>Fonts/FusionPixel-12px-zh_hant.otf</file>
+        <file>Fonts/SourceHanSansSC-Bold.otf</file>
+        <file>Fonts/SourceHanSansSC-ExtraLight.otf</file>
+        <file>Fonts/SourceHanSansSC-Heavy.otf</file>
+        <file>Fonts/SourceHanSansSC-Light.otf</file>
+        <file>Fonts/SourceHanSansSC-Medium.otf</file>
+        <file>Fonts/SourceHanSansSC-Normal.otf</file>
+        <file>Fonts/SourceHanSansSC-Regular.otf</file>
+    </qresource>
+</RCC>

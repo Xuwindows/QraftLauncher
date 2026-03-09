@@ -1,11 +1,11 @@
 #include "Launcher.hpp"
-#include <QResizeEvent>
+#include "ScaleImage.hpp"
 
 Launcher::Launcher (QWidget *parent) : QMainWindow (parent) {
     setWindowFlags (Qt::FramelessWindowHint); // 无边框窗口
     setAttribute (
         Qt::WA_TranslucentBackground); // 启用窗口半透明背景，使窗口背景可透明，以便实现自定义圆角或阴影效果
-    setMinimumSize (960, 540); // 设置窗口最小大小为 960x540
+    setMinimumSize (864, 486); // 设置窗口最小大小为 864x486
 
     setupUI ();    // 初始化用户界面
     loadStyles (); // 加载自定义样式表
@@ -28,9 +28,9 @@ void Launcher::setupUI () {
     backgroundLabel->setScaledContents (false);
     backgroundLabel->setAlignment (Qt::AlignCenter);
     backgroundLabel->lower ();
-    originalBackground.load (":/Assets/Background.png");
-    if (!originalBackground.isNull ()) {
-        backgroundLabel->setPixmap (originalBackground);
+    defaultBackground.load (":/Assets/Background.png");
+    if (!defaultBackground.isNull ()) {
+        backgroundLabel->setPixmap (defaultBackground);
     }
 
     QWidget *topBar = new QWidget (centralWidget);
@@ -140,39 +140,16 @@ void Launcher::mouseDoubleClickEvent (QMouseEvent *event) {
 
 void Launcher::resizeEvent (QResizeEvent *event) {
     QMainWindow::resizeEvent (event);
-    updateBackground ();
-}
+    QSize oldSize = event->oldSize ();
+    QSize size = event->size ();
+    QPixmap scaledPixmap = scaleImage (defaultBackground, size);
 
-void Launcher::updateBackground () {
-    if (originalBackground.isNull ()) {
-        return;
-    }
+    int scaledWidth = scaledPixmap.width ();
+    int scaledHeight = scaledPixmap.height ();
 
-    int screenWidth = centralWidget->width ();
-    int screenHeight = centralWidget->height ();
+    int offsetX = (size.width () - scaledWidth) / 2;
+    int offsetY = (size.height () - scaledHeight) / 2;
 
-    const double baseRatio = 16.0 / 9.0;
-    double screenRatio = static_cast<double> (screenWidth) / screenHeight;
-
-    int scaledWidth, scaledHeight;
-    int offsetX = 0, offsetY = 0;
-
-    if (screenRatio > baseRatio) {
-        scaledWidth = screenWidth;
-        scaledHeight = static_cast<int> (screenWidth / baseRatio);
-        offsetY = (screenHeight - scaledHeight) / 2;
-    } else if (screenRatio < baseRatio) {
-        scaledHeight = screenHeight;
-        scaledWidth = static_cast<int> (screenHeight * baseRatio);
-        offsetX = (screenWidth - scaledWidth) / 2;
-    } else {
-        scaledWidth = screenWidth;
-        scaledHeight = screenHeight;
-    }
-
-    QPixmap scaledPixmap = originalBackground.scaled (scaledWidth, scaledHeight,
-                                                      Qt::IgnoreAspectRatio,
-                                                      Qt::SmoothTransformation);
     backgroundLabel->setGeometry (offsetX, offsetY, scaledWidth, scaledHeight);
     backgroundLabel->setPixmap (scaledPixmap);
 }

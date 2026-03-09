@@ -1,7 +1,9 @@
+#pragma once
+
 #ifndef LAUNCHER_HPP
 #define LAUNCHER_HPP
 
-#include "WindowButtons.hpp"
+#include "UI/WindowButtons.hpp"
 #include <QApplication>
 #include <QDesktopWidget>
 #include <QHBoxLayout>
@@ -12,6 +14,7 @@
 #include <QPixmap>
 #include <QPropertyAnimation>
 #include <QPushButton>
+#include <QResizeEvent>
 #include <QVBoxLayout>
 #include <QWidget>
 
@@ -23,6 +26,15 @@ class Launcher : public QMainWindow {
     ~Launcher ();
 
   protected:
+    QPixmap defaultBackground;
+    QWidget *centralWidget;
+    QLabel *backgroundLabel;
+    QLabel *titleLabel;
+    WindowButtons *windowButtons;
+
+  private:
+    void setupUI ();
+    void loadStyles ();
     void mousePressEvent (QMouseEvent *event) override;
     void mouseMoveEvent (QMouseEvent *event) override;
     void mouseReleaseEvent (QMouseEvent *event) override;
@@ -31,18 +43,6 @@ class Launcher : public QMainWindow {
 
     QPoint dragPosition;
     bool isDragging = false;
-
-  private:
-    void setupUI ();
-    void loadStyles ();
-    void updateBackground ();
-
-    QPixmap originalBackground;
-
-    QWidget *centralWidget;
-    QLabel *backgroundLabel;
-    QLabel *titleLabel;
-    WindowButtons *windowButtons;
 };
 
 #endif
