@@ -21,7 +21,6 @@ add_executable(${PROJECT_NAME}
     Source/Launcher.cpp
     Source/Launcher.hpp
     Source/ScaleImage.hpp
-    Source/Launch.hpp
     Source/GetAvatarFromSkin.hpp
     Source/UI/WindowButtons.cpp
     Source/UI/WindowButtons.hpp
