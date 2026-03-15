@@ -1,4 +1,5 @@
 #include "UserInfoWidget.hpp"
+#include "GetAvatarFromSkin.hpp"
 
 UserInfoWidget::UserInfoWidget (QWidget *parent) : QWidget (parent) {
     // 创建水平布局，设置边距

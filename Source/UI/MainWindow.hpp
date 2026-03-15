@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef LAUNCHER_HPP
-#define LAUNCHER_HPP
+#ifndef MAIN_WINDOW_HPP
+#define MAIN_WINDOW_HPP
 
 #include "UI/WindowButtons.hpp"
 #include <QApplication>
@@ -10,6 +10,7 @@
 #include <QLabel>
 #include <QMainWindow>
 #include <QMouseEvent>
+#include <QPainter>
 #include <QParallelAnimationGroup>
 #include <QPixmap>
 #include <QPropertyAnimation>
@@ -18,19 +19,20 @@
 #include <QVBoxLayout>
 #include <QWidget>
 
-class Launcher : public QMainWindow {
+namespace Ui {
+class MainWindow;
+}
+
+class MainWindow : public QMainWindow {
     Q_OBJECT
 
   public:
-    explicit Launcher (QWidget *parent = nullptr);
-    ~Launcher ();
+    explicit MainWindow (QWidget *parent = nullptr);
+    ~MainWindow ();
 
   protected:
-    QPixmap defaultBackground;
-    QWidget *centralWidget;
-    QLabel *backgroundLabel;
-    QLabel *titleLabel;
-    WindowButtons *windowButtons;
+    QPixmap background;
+    Ui::MainWindow *mUI; // UI 对象指针
 
   private:
     void setupUI ();
@@ -39,7 +41,7 @@ class Launcher : public QMainWindow {
     void mouseMoveEvent (QMouseEvent *event) override;
     void mouseReleaseEvent (QMouseEvent *event) override;
     void mouseDoubleClickEvent (QMouseEvent *event) override;
-    void resizeEvent (QResizeEvent *event) override;
+    void paintEvent (QPaintEvent *event) override;
 
     QPoint dragPosition;
     bool isDragging = false;

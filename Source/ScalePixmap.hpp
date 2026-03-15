@@ -1,7 +1,7 @@
 #pragma once
 
-#ifndef SCALEIMAGE_HPP
-#define SCALEIMAGE_HPP
+#ifndef SCALEPIXMAP_HPP
+#define SCALEPIXMAP_HPP
 
 #include <QPixmap>
 
@@ -12,7 +12,7 @@ inline bool smaller (const QSize &a, const QSize &b) {
     return a.width () * b.height () < b.width () * a.height ();
 }
 
-static QPixmap scaleImage (QPixmap pixmap, const QSize &targetSize) {
+static QPixmap scalePixmap (QPixmap pixmap, const QSize &targetSize) {
     if (pixmap.isNull ()) {
         return QPixmap ();
     }
@@ -26,25 +26,25 @@ static QPixmap scaleImage (QPixmap pixmap, const QSize &targetSize) {
     int targetHeight = targetSize.height ();
 
     int scaledWidth, scaledHeight;
-    int offsetX = 0, offsetY = 0;
+    double offsetX = 0, offsetY = 0;
 
     if (bigger (targetSize, baseSize)) {
         scaledWidth = targetWidth;
         scaledHeight = static_cast<int> (targetWidth / baseRatio);
-        offsetY = (targetHeight - scaledHeight) / 2;
+        offsetY = static_cast<double> (targetHeight - scaledHeight) / 2;
     } else if (smaller (targetSize, baseSize)) {
         scaledHeight = targetHeight;
         scaledWidth = static_cast<int> (targetHeight * baseRatio);
-        offsetX = (targetWidth - scaledWidth) / 2;
+        offsetX = static_cast<double> (targetWidth - scaledWidth) / 2;
     } else {
         scaledWidth = targetWidth;
         scaledHeight = targetHeight;
     }
 
-    QPixmap scaledPixmap =
-        pixmap.scaled (scaledWidth, scaledHeight, Qt::IgnoreAspectRatio,
-                       Qt::SmoothTransformation);
-    return scaledPixmap;
+    QPixmap scaledPix = pixmap.scaled (scaledWidth, scaledHeight);
+    QPixmap targetPix =
+        scaledPix.copy (offsetX, offsetY, targetWidth, targetHeight);
+    return targetPix;
 }
 
-#endif // SCALEIMAGE_HPP
+#endif // SCALEPIXMAP_HPP

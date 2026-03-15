@@ -40,6 +40,7 @@ void WindowButtons::setupUI () {
     QHBoxLayout *layout = new QHBoxLayout (this);
     setLayout (layout);
     layout->setSpacing (4); // 设置按钮之间的水平间距为 4 像素
+    layout->setContentsMargins (0, 0, 0, 0);
 
     btnMinimize = new QPushButton (this);
     btnMinimize->setFixedSize (QSize (16, 16));
@@ -53,10 +54,10 @@ void WindowButtons::setupUI () {
     btnClose->setFixedSize (QSize (16, 16));
     btnClose->setFocusPolicy (Qt::NoFocus);
 
-    minPixmap = QPixmap (":/Assets/WindowMin.png");
-    maxPixmap = QPixmap (":/Assets/WindowMax.png");
-    restorePixmap = QPixmap (":/Assets/WindowRecover.png");
-    closePixmap = QPixmap (":/Assets/WindowClose.png");
+    minPixmap = QPixmap (":/Images/WindowMin.png");
+    maxPixmap = QPixmap (":/Images/WindowMax.png");
+    restorePixmap = QPixmap (":/Images/WindowRecover.png");
+    closePixmap = QPixmap (":/Images/WindowClose.png");
 
     if (!minPixmap.isNull ()) {
         btnMinimize->setIcon (minPixmap);
@@ -96,7 +97,7 @@ void WindowButtons::maximize () {
     isMaximized = true;
 
     if (restorePixmap.isNull ()) {
-        restorePixmap = QPixmap (":/Assets/WindowRestore.png");
+        restorePixmap = QPixmap (":/Images/WindowRestore.png");
     }
     btnMaximize->setIcon (restorePixmap);
 }
@@ -108,7 +109,7 @@ void WindowButtons::restore () {
     isMaximized = false;
 
     if (maxPixmap.isNull ()) {
-        maxPixmap = QPixmap (":/Assets/WindowMax.png");
+        maxPixmap = QPixmap (":/Images/WindowMax.png");
     }
     btnMaximize->setIcon (maxPixmap);
 }
